@@ -6,57 +6,28 @@
 <title>Riverfront Central Supply Inventory Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="style.css">
-
-<style>
-  #loginPage {
-    min-height: 100vh;
-  }
-
-  #loginPage:has(#login:not([hidden])) {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #eef3f4;
-  }
-
-  #loginPage #login:not([hidden]) {
-    min-height: 100vh;
-  }
-
-  #login[hidden],
-  #app[hidden] {
-    display: none !important;
-  }
-</style>
 </head>
-
 <body>
 
-<!-- LOGIN PAGE -->
+<!-- FULL-PAGE LOGIN SCREEN -->
 <div id="loginPage">
-  <form id="login" hidden>
-    <h1>Riverfront</h1>
-    <h2>Central Supply Inventory</h2>
-    <p>Staff Sign In</p>
-
-    <input id="em" type="email" placeholder="Email"
-      required autocomplete="username">
-
-    <input id="pw" type="password" placeholder="Password"
-      required autocomplete="current-password">
-
-    <button class="go" type="submit">Sign In</button>
+  <form id="login">
+    <h1>Supply Inventory</h1>
+    <p>Staff sign in</p>
+    <input id="em" type="email" placeholder="Email" required autocomplete="username">
+    <input id="pw" type="password" placeholder="Password" required autocomplete="current-password">
+    <button class="go" type="submit">Sign in</button>
     <p id="lmsg" class="err"></p>
   </form>
 </div>
 
-<!-- INVENTORY PAGE -->
+<!-- INVENTORY APPLICATION -->
 <div id="app" hidden>
 
   <header class="noprint">
-    <h1>Riverfront Central Supply Inventory</h1>
+    <h1>Supply Inventory</h1>
     <span id="who"></span>
-    <button id="out">Sign Out</button>
+    <button id="out">Sign out</button>
   </header>
 
   <div id="printhead">
@@ -116,8 +87,7 @@
   </form>
 </dialog>
 
-<!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 
