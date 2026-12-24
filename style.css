@@ -10,10 +10,14 @@ body {
   background: #eef3f4;
 }
 
-/* LOGIN PAGE */
-#login {
-  min-height: 100vh;
+/* LOGIN SCREEN */
+#login:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
   width: 100%;
+  height: 100vh;
+  min-height: 100vh;
   max-width: none;
   margin: 0;
   padding: 24px;
@@ -23,6 +27,10 @@ body {
   align-items: center;
   gap: 14px;
   background: #eef3f4;
+}
+
+#login[hidden] {
+  display: none !important;
 }
 
 #login h1 {
@@ -50,7 +58,7 @@ body {
   font-weight: 600;
 }
 
-/* INVENTORY PAGE */
+/* INVENTORY HEADER */
 header {
   display: flex;
   gap: 12px;
@@ -66,17 +74,23 @@ header h1 {
   flex: 1;
 }
 
-nav, section {
+/* NAVIGATION AND SECTIONS */
+nav,
+section {
   max-width: 1000px;
   margin: auto;
   padding: 8px 16px;
 }
 
-h1, h2 {
+h1,
+h2 {
   margin: 8px 0;
 }
 
-input, select, button {
+/* INPUTS AND BUTTONS */
+input,
+select,
+button {
   font: inherit;
   padding: 8px 10px;
   border: 1px solid #9fb4b8;
@@ -100,6 +114,7 @@ nav .on {
   color: #fff;
 }
 
+/* TOOLBARS */
 .bar {
   display: flex;
   gap: 8px;
@@ -113,6 +128,7 @@ nav .on {
   min-width: 160px;
 }
 
+/* INVENTORY TABLES */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -120,7 +136,8 @@ table {
   margin-bottom: 12px;
 }
 
-th, td {
+th,
+td {
   padding: 6px 8px;
   border-bottom: 1px solid #d5e0e2;
   text-align: left;
@@ -147,6 +164,7 @@ td.q button {
   padding: 4px;
 }
 
+/* STOCK WARNINGS */
 .low b {
   color: #b00020;
 }
@@ -163,6 +181,7 @@ small {
   color: #526970;
 }
 
+/* ITEM EDIT DIALOG */
 dialog {
   border: 1px solid #9fb4b8;
   border-radius: 10px;
@@ -178,6 +197,7 @@ dialog input {
   width: 100%;
 }
 
+/* PRINTING */
 #printhead {
   display: none;
 }
@@ -197,11 +217,13 @@ dialog input {
     font-size: 11px;
   }
 
-  td.q button, .act {
+  td.q button,
+  .act {
     display: none;
   }
 
-  th, td {
+  th,
+  td {
     padding: 2px 4px;
   }
 }
