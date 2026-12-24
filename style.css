@@ -10,52 +10,58 @@ body {
   background: #eef3f4;
 }
 
-/* LOGIN SCREEN */
-#login:not([hidden]) {
+/* FULL-PAGE LOGIN SCREEN */
+#loginPage {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 99999;
   width: 100%;
-  height: 100vh;
   min-height: 100vh;
-  max-width: none;
-  margin: 0;
-  padding: 24px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  padding: 24px;
   background: #eef3f4;
 }
 
+#loginPage[hidden],
+#app[hidden],
 #login[hidden] {
   display: none !important;
 }
 
+#login {
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #d5e0e2;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
 #login h1 {
   color: #00666e;
-  font-size: 30px;
-  margin: 0 0 4px;
+  font-size: 28px;
+  margin: 0;
   text-align: center;
 }
 
 #login p {
-  margin: 0 0 8px;
+  margin: 0;
   color: #526970;
+  text-align: center;
 }
 
-#login input {
-  width: 100%;
-  max-width: 340px;
-  padding: 12px;
-}
-
+#login input,
 #login button {
   width: 100%;
-  max-width: 340px;
   padding: 12px;
-  font-weight: 600;
 }
 
 /* INVENTORY HEADER */
@@ -207,6 +213,10 @@ dialog input {
     display: none !important;
   }
 
+  #loginPage {
+    display: none !important;
+  }
+
   #printhead {
     display: block;
     margin-bottom: 8px;
@@ -227,3 +237,4 @@ dialog input {
     padding: 2px 4px;
   }
 }
+
