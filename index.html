@@ -1,27 +1,87 @@
+```html
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Supply Inventory</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supply Inventory</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css"></head><body>
-<form id="login" hidden><h1>Supply Inventory</h1><p>Staff sign in</p>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<form id="login" hidden>
+<h1>Supply Inventory</h1>
+<p>Staff sign in</p>
 <input id="em" type="email" placeholder="Email" required autocomplete="username">
 <input id="pw" type="password" placeholder="Password" required autocomplete="current-password">
-<button class="go">Sign in</button><p id="lmsg" class="err"></p></form>
+<button class="go">Sign in</button>
+<p id="lmsg" class="err"></p>
+</form>
+
 <div id="app" hidden>
-<header class="noprint"><h1>Supply Inventory</h1><span id="who"></span><button id="out">Sign out</button></header>
-<div id="printhead"><b>Supply Inventory</b> - printed <span id="pdate"></span></div>
-<nav class="noprint"><button id="tstock" class="on">Stock</button><button id="tlog">Who changed what</button></nav>
+<header class="noprint">
+<h1>Supply Inventory</h1>
+<span id="who"></span>
+<button id="out">Sign out</button>
+</header>
+
+<div id="printhead">
+<b>Supply Inventory</b> - printed <span id="pdate"></span>
+</div>
+
+<nav class="noprint">
+<button id="tstock" class="on">Stock</button>
+<button id="tlog">Who changed what</button>
+</nav>
+
 <section id="stock">
-<div class="bar noprint"><input id="q" type="search" placeholder="Search items"><select id="cat"></select>
-<label><input id="low" type="checkbox"> Low stock</label><label><input id="exp" type="checkbox"> Expiring in 90 days</label></div>
-<div class="bar noprint"><button id="add" class="go">+ Add item</button><button id="print">Print / Save as PDF</button><button id="csv">Download spreadsheet</button><button id="share">Share low-stock list</button></div>
-<p id="stats"></p><p id="msg" class="err"></p><div id="list"></div></section>
-<section id="log" hidden><h2>Recent changes</h2><div id="logbody"></div></section></div>
-<dialog id="dlg"><form id="f" method="dialog"><h2 id="dt">Item</h2>
-<label>Name<input name="name" required></label><label>Category<input name="category" list="cats" required></label><datalist id="cats"></datalist>
+<div class="bar noprint">
+<input id="q" type="search" placeholder="Search items">
+<select id="cat"></select>
+<label><input id="low" type="checkbox"> Low stock</label>
+<label><input id="exp" type="checkbox"> Expiring in 90 days</label>
+</div>
+
+<div class="bar noprint">
+<button id="add" class="go">+ Add item</button>
+<button id="print">Print / Save as PDF</button>
+<button id="csv">Download spreadsheet</button>
+<button id="share">Share low-stock list</button>
+</div>
+
+<p id="stats"></p>
+<p id="msg" class="err"></p>
+<div id="list"></div>
+</section>
+
+<section id="log" hidden>
+<h2>Recent changes</h2>
+<div id="logbody"></div>
+</section>
+</div>
+
+<dialog id="dlg">
+<form id="f" method="dialog">
+<h2 id="dt">Item</h2>
+<label>Name<input name="name" required></label>
+<label>Category<input name="category" list="cats" required></label>
+<datalist id="cats"></datalist>
 <label>Quantity<input name="qty" type="number" min="0" step="any" required></label>
 <label>Reorder at or below (optional)<input name="par" type="number" min="0" step="any"></label>
 <label>Expiration date (optional)<input name="expires" type="date"></label>
-<label>Billed to / owner (optional)<input name="owner"></label><label>Notes<input name="notes"></label>
-<div class="bar"><button class="go">Save</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<label>Billed to / owner (optional)<input name="owner"></label>
+<label>Notes<input name="notes"></label>
+<div class="bar">
+<button class="go">Save</button>
+<button type="button" id="cancel">Cancel</button>
+</div>
+</form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
+```
