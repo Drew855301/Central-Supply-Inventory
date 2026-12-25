@@ -1,8 +1,8 @@
-
 const $ = s => document.querySelector(s);
 
 let sb, items = [], cur = null, editId = null;
 let refreshTimer = null;
+let isAdmin = false;
 
 const h = (t, a = {}, ...k) => {
   const e = document.createElement(t);
@@ -33,10 +33,32 @@ function enter(u) {
   $("#app").hidden = false;
   $("#who").textContent = u.email;
 
+  checkRole(u);
   load();
 
   if (refreshTimer) clearInterval(refreshTimer);
   refreshTimer = setInterval(load, 30000);
+}
+
+/* ADMIN OR EMPLOYEE */
+
+function setAdmin(yes) {
+  isAdmin = yes;
+  $("#tlog").style.display = yes ? "" : "none";
+  if (!yes) $("#logbody").replaceChildren();
+}
+
+async function checkRole(u) {
+  setAdmin(false);
+  tab("stock");
+
+  const { data } = await sb
+    .from("profiles")
+    .select("role")
+    .eq("id", u.id)
+    .single();
+
+  if (cur && cur.id === u.id) setAdmin(data?.role === "admin");
 }
 
 /* INVENTORY */
@@ -257,6 +279,8 @@ async function showLog() {
     .order("at", { ascending: false })
     .limit(200);
 
+  if (!isAdmin) return;
+
   $("#logbody").replaceChildren(
     error
       ? h("p", { class: "err" }, "Could not load changes.")
@@ -280,6 +304,8 @@ async function showLog() {
 }
 
 function tab(v) {
+  if (v === "log" && !isAdmin) v = "stock";
+
   $("#stock").hidden = v !== "stock";
   $("#log").hidden = v !== "log";
 
@@ -299,6 +325,7 @@ $("#out").onclick = async () => {
 
   await sb.auth.signOut();
   cur = null;
+  setAdmin(false);
   showLogin();
 };
 
